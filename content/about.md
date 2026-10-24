@@ -16,6 +16,7 @@ I also enjoy building reliable and scalable systems for research in cybersecurit
 
 ## News
 
+- **Oct. 2026:** Presented *Toward a Continuous, Ecosystem-Scale Bluetooth Security Observatory* at the CNS Research Review, UC San Diego.
 - **Aug. 2026:** Presented *BLE Theft Auto* at DEF CON 34.
 - **Aug. 2026:** Published *BLE Theft Auto* at the 35th USENIX Security Symposium.
 - **July 2026:** WIRED covered our KARR vulnerability research in an [article](https://www.wired.com/story/a-device-hidden-in-cars-across-the-us-leaves-them-vulnerable-to-hacking-and-paralysis-patch-it-now/) and [video](https://www.youtube.com/watch?v=FwA3CuJxbk4).
@@ -29,6 +30,12 @@ I also enjoy building reliable and scalable systems for research in cybersecurit
 Jerry Yu*, Yibo Wei*, Sumanth Rao, Mohak Vaswani, Jefferson Chien, Christian Dameff, Nishant Bhaskar, and Aaron Schulman. *35th USENIX Security Symposium (USENIX Security 26)*, 2026. [PDF](https://cseweb.ucsd.edu/~schulman/docs/sec26-bletheftauto.pdf) · [CVE-2026-18411](https://www.cve.org/CVERecord?id=CVE-2026-18411)
 
 \* Equal contribution.
+
+## Talks
+
+### [Toward a Continuous, Ecosystem-Scale Bluetooth Security Observatory](https://microwave-wyb.github.io/cns-2026/)
+
+CNS Research Review, UC San Diego, Oct. 2026. [Slides](https://microwave-wyb.github.io/cns-2026/) · [Source](https://github.com/Microwave-WYB/cns-2026)
 
 ## CV
 
