@@ -14,6 +14,8 @@ I am a PhD student at the University of California San Diego (UCSD), with broad 
 
 I also enjoy building reliable and scalable systems for research in cybersecurity. For my BLE security research, I built an end-to-end platform for collecting, organizing, and analyzing Bluetooth data at scale. It supports repeatable experiments and helps turn observations from real-world systems into practical security findings.
 
+I also build VAAS (Victim as a Service), an LLM-driven honeypot platform that poses as a scam victim and holds automated conversations with scammers. It turns ephemeral chat interactions into structured data for studying how scam operations work, so scam strategies can be analyzed repeatably across campaigns instead of anecdotally.
+
 ## News
 
 - **Oct. 2026:** Presented *Toward a Continuous, Ecosystem-Scale Bluetooth Security Observatory* at the CNS Research Review, UC San Diego.
