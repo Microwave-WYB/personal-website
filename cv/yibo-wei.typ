@@ -17,7 +17,7 @@ y2wei\@ucsd.edu |
 #link("https://linkedin.com/in/yibo-wei-05616322a")[LinkedIn] |
 #link("https://yibo-wei.com")[yibo-wei.com]
 
-PhD candidate in Computer Science at UC San Diego, advised by Aaron Schulman. I study the security of Bluetooth Low Energy ecosystems and design the measurement systems needed to evaluate them at population scale: data collection pipelines, analysis platforms, and reproducible research infrastructure that turn real-world observations into verifiable security findings.
+PhD candidate in Computer Science at UC San Diego, advised by Aaron Schulman. I study how Bluetooth Low Energy is used in the wild, from what devices do to their security, privacy, and supply chains, through large-scale longitudinal measurement and the infrastructure, including AI agents, that makes it possible. My work found an estimated 2.9 million vehicles exposed to BLE remote-control attacks (USENIX Security 2026); my goal is to turn such evidence into better Bluetooth security standards.
 
 == Publications
 #chiline()
@@ -25,36 +25,40 @@ PhD candidate in Computer Science at UC San Diego, advised by Aaron Schulman. I 
 #link("https://bleauto.sysnet.ucsd.edu/")[*BLE Theft Auto: Evaluating the Security of Aftermarket BLE-based Automotive Remote Control Systems*] \
 Jerry Yu\*, Yibo Wei\*, Sumanth Rao, Mohak Vaswani, Jefferson Chien, Christian Dameff, Nishant Bhaskar, and Aaron Schulman. *35th USENIX Security Symposium*, 2026. #h(1fr) \*Equal contribution
 - All three USENIX artifact badges (Available, Functional, Reproduced); #link("https://www.cve.org/CVERecord?id=CVE-2026-18411")[CVE-2026-18411]
-- Presented at DEF CON 34; covered by WIRED and BBC News
-
-== Talks
-#chiline()
-
-*Toward a Continuous, Ecosystem-Scale Bluetooth Security Observatory* #h(1fr) Oct. 2026 \
-CNS Research Review, UC San Diego
+- Presented at DEF CON 34; covered by #link("https://www.wired.com/story/a-device-hidden-in-cars-across-the-us-leaves-them-vulnerable-to-hacking-and-paralysis-patch-it-now/")[WIRED] and BBC News
 
 == Research Experience
 #chiline()
 
 *BLE Theft Auto: Aftermarket Vehicle-Control Security* #h(1fr) 2024 to 2026 \
-Co-lead, UC San Diego
-- Designed the study methodology for evaluating pairing, authentication, and encryption across 6 aftermarket BLE vehicle-control systems, identifying critical vulnerabilities in 3 that expose an estimated 2.9 million vehicles
-- Developed a population-estimation method that combines crowdsourced BLE wardriving data with vehicle-registration statistics to measure vulnerability exposure at fleet scale, rather than reporting per-device findings alone
-- Reverse engineered proprietary application-layer security protocols and built working attacks demonstrating unauthorized vehicle control, validating that the protocol flaws were exploitable end to end
+UC San Diego
+- Built an unsupervised device-discovery pipeline: DBSCAN clustering over a layered distance on advertisement structure (fields, order, lengths, contents, name prefixes) grouped 4,314 candidate devices into 267 clusters, which seeded the paper's per-cluster case studies
+- Built on-road BLE measurement infrastructure with OpenStreetMap spatial queries, and a statistical estimator that infers a BLE product's deployment scale from MAC address patterns in crowdsourced wardriving data (WiGLE), validated against Rivian's publicly announced sales figures; estimated 2.9 million vehicles exposed to the vulnerabilities we found
+- Reverse engineered the proprietary application-layer security protocols of all 6 evaluated aftermarket systems (KARR jointly with a co-author), decompiling Android and .NET companion apps with jadx, ILSpy, and Ghidra, and built working attacks demonstrating unauthorized vehicle control end to end
 - Designed a deterministic source-to-paper build system (versioned inputs, one-command reproduction of paper and artifacts) so every result in the paper could be independently reproduced
 - Coordinated responsible disclosure with affected vendors, prompting security improvements to a widely deployed system
 
-*Bluetooth Security Observatory* #h(1fr) Feb. 2024 to Present \
-UC San Diego
-- Architected an end-to-end platform for collecting and analyzing BLE advertisements at ecosystem scale (10M+ advertisements), structured as a pipeline of collection, ingest, storage, and geospatial analysis stages with version-controlled schema migrations
-- Designed the storage and query layer around PostGIS and OpenStreetMap data so device populations could be estimated along road networks and by region, supporting exposure measurement rather than raw packet inspection
-- Built the Android collection app as a programmable BLE platform: a scripting interface defines custom central and peripheral behavior, turning commodity phones into configurable scanners and test devices
-- Presented the observatory design (observe, investigate, validate, monitor) at the CNS Research Review as a path from one-off manual investigations to continuous ecosystem monitoring
+*Bluetooth Security Observatory (Wireless Wiki)* #h(1fr) Feb. 2024 to Present \
+UC San Diego; paper in preparation
+- Leading a longitudinal, ecosystem-scale study of how Bluetooth devices are used in the wild, from what they do to how secure they are to who builds them, including how many personal devices, such as glucose monitors and cars, let strangers track their owners unknowingly
+- Built an Android app that turns commodity phones into programmable BLE scanners, feeding a PostGIS pipeline with OpenStreetMap context (13.1M+ advertisements to date)
+- Built an automated, sandboxed investigation pipeline in which agents identify unknown devices through a least-privilege MCP gateway (read-only database role, egress-controlled network access), decompiling companion apps and firmware (jadx, apktool, Ghidra, ILSpy, blutter, binwalk), cross-joining regulatory databases (FCC OET, openFDA), and anchoring every finding verbatim to content-addressed primary evidence (1,060+ products, 320+ companies, 4,800+ evidence-backed claims across 4,500+ verified sources)
+- Closed the loop: the knowledge graph compiles into signed bundles of 1,200+ advertisement fingerprints and 57 protocols that the app uses to recognize devices offline on the phone
 
+*SciTra: Infrastructure for Benchmarking AI Research Agents* #h(1fr) Aug. 2026 to Present
+- Designed the infrastructure of SciTra, a benchmark and evaluation framework that measures whether AI agents make sound, cost-aware scientific decisions on open-ended research tasks scored by a standardized verifier: a Rust runtime (`scitra`) runs Claude Code, Codex, and Antigravity agents in sandboxed, reproducible Docker workspaces, scores their deliverables against a private rubric, and keeps an immutable archive of every run
+- Designed the task model that turns a refined scientific idea into plain files (public instructions, Docker environments, private evaluation), with qualification checks before a task is admitted
+- Built offline trajectory processing (agent skills and a local review workbench) for diagnosing agent behavior, and a dashboard for reviewing collected runs
+
+#block(breakable: false)[
+*BLE-VM: Virtual BLE Lab* #h(1fr) Dec. 2026 to Present \
+UC San Diego
+- Built a virtual BLE environment for lab experiments: device roles written in Rust or TypeScript run in an embedded QuickJS engine, one process per role, in multi-process BLE network simulations whose radio traffic is recorded in the Wireless Wiki trace format
+- Connected simulations to real phones (validated on a Pixel 9a), so the same experiment runs against virtual peers and live hardware
+]
 
 *VAAS (Victim as a Service): LLM Scam Honeypot* #h(1fr) Mar. 2026 to Present
-- Designed an LLM-driven honeypot platform that poses as a scam victim and conducts automated conversations with scammers at scale, turning ephemeral chat interactions into a structured dataset for studying scam operations
-- Structured the system so every conversation is captured with its full interaction context, enabling repeatable analysis of scam strategies, scripts, and escalation patterns across campaigns rather than one-off anecdotes
+- Designed an LLM-driven honeypot platform that poses as a scam victim and converses with scammers at scale, capturing every conversation with its full interaction context so scam strategies and escalation can be analyzed across campaigns
 - Built the platform end to end (Rust service backend, operator frontend, messaging-channel integration) as reusable research infrastructure for social-engineering measurement
 
 == Industry Experience
@@ -65,18 +69,15 @@ UC San Diego
 - Modeled validation data around failure classification and root-cause triage, cutting the manual work needed to localize build failures and enabling future automated triage
 - Identified a security vulnerability during firmware-tools development and coordinated responsible disclosure with the Product Security team through investigation and remediation
 
-== Teaching
-#chiline()
-
-
-*Teaching Assistant, CSE 124/224 Networked Services* #h(1fr) Spring 2025
-- Built the distributed-sorting assignment, autograder, and containerized grading infrastructure for 500+ students
-
 == Education
 #chiline()
 
-*University of California, San Diego* #h(1fr) Sept. 2023 to Present \
-Ph.D. in Computer Science and Engineering (expected 2028), advisor Aaron Schulman #h(1fr) La Jolla, CA
+*Ph.D. in Computer Science and Engineering*, UC San Diego (expected 2028) #h(1fr) Sept. 2023 to Present \
+*B.S. in Computer Science and Engineering*, UC San Diego #h(1fr) Sept. 2019 to June 2023
 
-*University of California, San Diego* #h(1fr) Sept. 2019 to June 2023 \
-B.S. in Computer Science and Engineering #h(1fr) La Jolla, CA
+#v(4pt)
+*Skills:* large-scale measurement systems, BLE protocol and app reverse engineering (jadx, Ghidra, ILSpy), security and privacy measurement, geospatial analysis (PostGIS, OpenStreetMap), LLM agent systems (MCP); Rust, Python, C, Kotlin
+
+*Course awards:* 1st place, CSE 123 Computer Networks final project (IP router in C with ARP, ICMP, and bitwise-optimized longest-prefix-match forwarding, Spring 2022); 1st place, CSE 190 embedded systems project (lowest-power BLE lost-item tracker on STM32 in C, Fall 2023)
+
+*Teaching:* TA for CSE 124/224 Networked Services (Spring 2025); built the distributed-sorting assignment, autograder, and containerized grading for 500+ students
